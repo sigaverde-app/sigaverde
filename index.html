@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siga Verde - Início</title>
+
+<!-- Redirecionamento automático para cadastro se não estiver logado -->
+<script>
+  if(localStorage.getItem('userLogged') !== 'true'){
+      window.location.href = "cadastro.html";
+  }
+</script>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ---------------------- RESET ---------------------- */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background:linear-gradient(160deg, #e9f7ef, #d7f3e3);
+  color:#333;
+  overflow-x:hidden;
+  animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn {
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* ---------------------- HEADER ---------------------- */
+.header{
+  background:linear-gradient(135deg, #2ecc71, #1eae5d);
+  color:#fff;
+  text-align:center;
+  padding:90px 20px 70px 20px;
+  border-bottom-left-radius:55px;
+  border-bottom-right-radius:55px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.08);
+  position:relative;
+  overflow:hidden;
+}
+
+.header::before{
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  top:-250px;
+  right:-150px;
+  background:rgba(255,255,255,0.09);
+  border-radius:50%;
+  filter:blur(12px);
+}
+
+.header h1{
+  font-family:'Orbitron', sans-serif;
+  font-size:3rem;
+  letter-spacing:1px;
+  margin-bottom:12px;
+  text-shadow:1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.header p{
+  font-size:1.15rem;
+  opacity:0.92;
+  margin-bottom:30px;
+}
+
+/* Perfil do usuário */
+.user-profile{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.user-profile img{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #fff;
+}
+
+.user-profile span{
+  font-size:1.2rem;
+  font-weight:600;
+  color:#fff;
+}
+
+/* ---------------------- ENTRY BUTTONS ---------------------- */
+.entry-buttons{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.entry-buttons a{
+  padding:14px 32px;
+  border-radius:40px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  transition:.35s ease;
+  font-size:1rem;
+}
+
+.btn-primary{
+  background:#1eae5d;
+  color:#fff;
+  box-shadow:0 8px 18px rgba(0,0,0,0.15);
+}
+
+.btn-primary:hover{
+  background:#29c96e;
+  transform:translateY(-4px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.20);
+}
+
+.btn-secondary{
+  background:#b5e8c4;
+  color:#145c2d;
+  box-shadow:0 8px 16px rgba(0,0,0,0.10);
+}
+
+.btn-secondary:hover{
+  background:#9adcb1;
+  transform:translateY(-4px);
+  box-shadow:0 12px 22px rgba(0,0,0,0.15);
+}
+
+/* ---------------------- MAIN CONTENT ---------------------- */
+main.main-content{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:28px;
+  padding:20px;
+}
+
+/* ---------------------- FLIP CARDS ---------------------- */
+.card-flip{
+  width:270px;
+  perspective:1000px;
+  cursor:pointer;
+}
+
+.card-inner{
+  position:relative;
+  width:100%;
+  height:220px;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card-flip.active .card-inner{
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:28px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.08);
+  backface-visibility:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  text-align:center;
+  background:rgba(255,255,255,0.9);
+  backdrop-filter: blur(8px);
+}
+
+.card-back{
+  transform:rotateY(180deg);
+}
+
+.card-front i{
+  font-size:3rem;
+  margin-bottom:10px;
+}
+
+.card-front h3, .card-back h3{
+  font-size:1.2rem;
+  margin-bottom:5px;
+}
+
+.card-front p, .card-back p{
+  font-size:0.95rem;
+  opacity:0.85;
+}
+
+/* Cores por tipo */
+.card-front.energy i, .card-back.energy{ color:#f1c40f; }
+.card-front.water i, .card-back.water{ color:#3498db; }
+.card-front.recycling i, .card-back.recycling{ color:#2ecc71; }
+
+/* ---------------------- FOOTER ---------------------- */
+.footer{
+  display:flex;
+  justify-content:space-around;
+  padding:14px 0;
+  background:#1eae5d;
+  color:#fff;
+  width:100%;
+  border-top-left-radius:22px;
+  border-top-right-radius:22px;
+  box-shadow:0 -6px 25px rgba(0,0,0,0.12);
+  flex-wrap:wrap;
+}
+
+.footer a{
+  text-decoration:none;
+  color:#fff;
+  font-size:0.87rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transition:.3s;
+}
+
+.footer a:hover{
+  transform:translateY(-3px);
+}
+
+.footer a.active{
+  font-weight:700;
+}
+
+.footer a span{
+  margin-top:4px;
+  font-size:0.75rem;
+}
+
+/* Responsividade */
+@media(max-width:768px){
+  .header h1{ font-size:2.4rem; }
+  .card-flip{ width:85%; max-width:320px; }
+}
+
+@media(max-width:480px){
+  .header h1{ font-size:2rem; }
+  .entry-buttons a{ padding:12px 25px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="user-profile" id="userProfile"></div>
+
+  <h1>Siga Verde</h1>
+  <p>Pequenas ações, grande impacto 🌿</p>
+
+  <div class="entry-buttons">
+    <a href="dicas.html" class="btn-primary" title="Veja todas as dicas ambientais"><i class="fas fa-leaf"></i>Ver Dicas</a>
+    <a href="rastreamento.html" class="btn-secondary" title="Rastreie o caminhão de coleta de lixo"><i class="fas fa-truck"></i>Rastrear Caminhão</a>
+  </div>
+</header>
+
+<main class="main-content">
+
+  <!-- CARD ENERGIA -->
+  <div class="card-flip energy">
+    <div class="card-inner">
+      <div class="card-front energy">
+        <i class="fas fa-lightbulb"></i>
+        <h3>Você sabia?</h3>
+        <p>Clique para descobrir!</p>
+      </div>
+      <div class="card-back energy">
+        <h3>Você sabia?</h3>
+        <p>Desligar o carregador da tomada economiza energia mesmo sem usar a TV!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD ÁGUA -->
+  <div class="card-flip water">
+    <div class="card-inner">
+      <div class="card-front water">
+        <i class="fas fa-water"></i>
+        <h3>Desafio Verde</h3>
+        <p>Clique para ver!</p>
+      </div>
+      <div class="card-back water">
+        <h3>Desafio Verde</h3>
+        <p>Tomar banho em 5 minutos em vez de 10 economiza cerca de 50 litros de água!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD RECICLAGEM -->
+  <div class="card-flip recycling">
+    <div class="card-inner">
+      <div class="card-front recycling">
+        <i class="fas fa-globe-americas"></i>
+        <h3>Curiosidade</h3>
+        <p>Clique para saber!</p>
+      </div>
+      <div class="card-back recycling">
+        <h3>Curiosidade</h3>
+        <p>A Alemanha recicla mais de 50% do lixo urbano, enquanto o Brasil recicla menos de 3%.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- SEÇÃO DA EQUIPE -->
+<section class="team-section" style="background:#d7f3e3; padding:40px 20px; text-align:center;">
+  <h2 style="font-family:'Orbitron', sans-serif; margin-bottom:30px;">Nossa Equipe</h2>
+  <div class="team-container" style="display:flex; flex-wrap:wrap; justify-content:center; gap:30px;">
+    <div class="team-member" style="width:180px; text-align:center;">
+      <img src="img/levy.jpeg" alt="Levy Magalhães" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:10px;">
+      <h3 style="font-size:1.1rem;">Levy Magalhães</h3>
+      <p style="font-size:0.9rem; color:#145c2d;">Coordenador</p>
+    </div>
+    <div class="team-member" style="width:180px; text-align:center;">
+      <img src="img/barbara.png" alt="Bárbara Luiza" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:10px;">
+      <h3 style="font-size:1.1rem;">Bárbara Luiza</h3>
+      <p style="font-size:0.9rem; color:#145c2d;">Designer</p>
+    </div>
+    <div class="team-member" style="width:180px; text-align:center;">
+      <img src="img/luna.png" alt="Luna Silva" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:10px;">
+      <h3 style="font-size:1.1rem;">Luna Silva</h3>
+      <p style="font-size:0.9rem; color:#145c2d;">Analista Ambiental</p>
+    </div>
+    <div class="team-member" style="width:180px; text-align:center;">
+      <img src="img/flavia.png" alt="Flávia Alves" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:10px;">
+      <h3 style="font-size:1.1rem;">Flávia Alves</h3>
+      <p style="font-size:0.9rem; color:#145c2d;">Gestora de Projetos</p>
+    </div>
+    <div class="team-member" style="width:180px; text-align:center;">
+      <img src="img/ana.png" alt="Ana Gomes" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:10px;">
+      <h3 style="font-size:1.1rem;">Ana Gomes</h3>
+      <p style="font-size:0.9rem; color:#145c2d;">Comunicação</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <a href="index.html" class="active"><i class="fas fa-home"></i><span>Início</span></a>
+  <a href="rastreamento.html"><i class="fas fa-map-marker-alt"></i><span>Rastrear</span></a>
+  <a href="dicas.html"><i class="fas fa-seedling"></i><span>Dicas</span></a>
+  <a href="perfil.html"><i class="fas fa-user"></i><span>Perfil</span></a>
+</footer>
+</footer>
+
+<script>
+// Exibir foto e nome do usuário
+const userProfile = document.getElementById('userProfile');
+const name = localStorage.getItem('userName') || 'Usuário';
+const photo = localStorage.getItem('userPhoto') || '';
+
+if(photo){
+  userProfile.innerHTML = `<img src="${photo}" alt="Foto do usuário"><span>${name}</span>`;
+} else {
+  userProfile.innerHTML = `<img src="https://cdn-icons-png.flaticon.com/512/64/64113.png" alt="Foto do usuário"><span>${name}</span>`;
+}
+
+// Ativar flip no clique (mobile)
+const cards = document.querySelectorAll('.card-flip');
+cards.forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('active');
+  });
+});
+</script>
+
+</body>
+</html>
