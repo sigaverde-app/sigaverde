@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Atualizar Localização | Siga Verde</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #e9f8ef;
+        padding: 30px;
+        text-align: center;
+    }
+
+    h2 {
+        background: #1fab5c;
+        color: white;
+        padding: 12px;
+        border-radius: 10px;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    .box {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        max-width: 350px;
+        margin: auto;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    input, select, button {
+        width: 100%;
+        padding: 12px;
+        margin: 6px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    button {
+        background: #1fab5c;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #17c86c;
+    }
+
+    .ok {
+        color: green;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Painel do Motorista – Atualizar Localização</h2>
+
+<div class="box">
+    <label>Selecione o caminhão:</label>
+    <select id="truckSelect">
+        <option value="caminhaoA">Caminhão A</option>
+        <option value="caminhaoB">Caminhão B</option>
+        <option value="caminhaoC">Caminhão C</option>
+    </select>
+
+    <label>Latitude:</label>
+    <input type="number" id="latInput" step="0.000001" placeholder="-4.200000">
+
+    <label>Longitude:</label>
+    <input type="number" id="lngInput" step="0.000001" placeholder="-40.650000">
+
+    <button onclick="sendLocation()">Atualizar Localização</button>
+
+    <p id="msg"></p>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyB3foXdcdYeepECLtpiD8tFRoLYKGKmXUo",
+        authDomain: "sigaverde-96381.firebaseapp.com",
+        projectId: "sigaverde-96381",
+        storageBucket: "sigaverde-96381.firebasestorage.app",
+        messagingSenderId: "324985132360",
+        appId: "1:324985132360:web:21ec4426452e4edc3a0f7d",
+        measurementId: "G-YZP8GYQRG0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    async function sendLocation(){
+        const truck = document.getElementById("truckSelect").value;
+        const lat = parseFloat(document.getElementById("latInput").value);
+        const lng = parseFloat(document.getElementById("lngInput").value);
+
+        if(isNaN(lat) || isNaN(lng)){
+            document.getElementById("msg").innerText = "Digite os valores!";
+            return;
+        }
+
+        await setDoc(doc(db, "caminhoes", truck), {
+            nome: truck.toUpperCase(),
+            lat: lat,
+            lng: lng,
+            atualizado: Date.now()
+        });
+
+        document.getElementById("msg").innerHTML = "✔ Localização atualizada com sucesso!";
+    }
+</script>
+
+</body>
+</html>
+

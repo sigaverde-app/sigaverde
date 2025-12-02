@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Motorista - Enviar Localização</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  .box { background:#e9ffe9; padding:20px; border-radius:10px; }
+</style>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB3foXdcdYeepECLtpiD8tFRoLYKGKmXUo",
+  authDomain: "sigaverde-96381.firebaseapp.com",
+  projectId: "sigaverde-96381",
+  storageBucket: "sigaverde-96381.firebasestorage.app",
+  messagingSenderId: "324985132360",
+  appId: "1:324985132360:web:21ec4426452e4edc3a0f7d",
+  measurementId: "G-YZP8GYQRG0"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// pega qual caminhão está enviando (A, B ou C)
+const urlParams = new URLSearchParams(window.location.search);
+const truckID = urlParams.get("id") || "caminhaoA";
+
+function enviarLocalizacao() {
+  if (!navigator.geolocation) {
+    alert("Geolocalização não suportada!");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(pos => {
+    const data = {
+      nome: truckID.toUpperCase(),
+      lat: pos.coords.latitude,
+      lng: pos.coords.longitude,
+      atualizado: new Date().toISOString()
+    };
+
+    setDoc(doc(db, "caminhoes", truckID), data);
+    document.getElementById("status").innerHTML = 
+      "Localização enviada ✔ " + new Date().toLocaleTimeString();
+  });
+}
+
+// envia a cada 5 segundos
+setInterval(enviarLocalizacao, 5000);
+
+</script>
+</head>
+<body>
+
+<h2>Painel do Motorista</h2>
+<div class="box">
+  <p>Enviando localização do: <b id="truckName"></b></p>
+  <p id="status">Aguardando...</p>
+</div>
+
+<script>
+document.getElementById("truckName").innerText = 
+  new URLSearchParams(window.location.search).get("id") || "caminhaoA";
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,56 @@
+<script>
+// Se o usuário não estiver logado, redireciona para cadastro
+if(localStorage.getItem('userLogged') !== 'true'){
+    window.location.href = "cadastro.html";
+}
+</script>
+</script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel | SIGA VERDE</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+</head>
+<body class="interna">
+  <header class="topbar">
+    <a href="index.html" class="back-btn"><i class='bx bx-chevron-left'></i></a>
+    <h1>Painel Verde</h1>
+    <div></div>
+  </header>
+
+  <main class="content">
+    <h2>Resumo Sustentável</h2>
+    <p class="subtitle">Veja seus dados de reciclagem e impacto ambiental 🌱</p>
+
+    <section class="cards-grid">
+      <div class="card smooth">
+        <i class='bx bx-recycle icon'></i>
+        <h3>Resíduos Reciclados</h3>
+        <p>Você já reciclou <strong>24 kg</strong> este mês!</p>
+      </div>
+      <div class="card smooth">
+        <i class='bx bx-leaf icon'></i>
+        <h3>CO₂ Reduzido</h3>
+        <p><strong>12,5 kg</strong> de CO₂ economizados 🌎</p>
+      </div>
+      <div class="card smooth">
+        <i class='bx bx-time icon'></i>
+        <h3>Coleta Próxima</h3>
+        <p>Próxima coleta: <strong>amanhã às 9h</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="painel.html" class="ativo"><i class='bx bx-home'></i><span>Painel</span></a>
+    <a href="rastreamento.html"><i class='bx bx-map'></i><span>Rastrear</span></a>
+    <a href="estatisticas.html"><i class='bx bx-bar-chart'></i><span>Estatísticas</span></a>
+    <a href="dicas.html"><i class='bx bx-bulb'></i><span>Dicas</span></a>
+    <a href="perfil.html"><i class='bx bx-user'></i><span>Perfil</span></a>
+  </nav>
+</body>
+</html>
+

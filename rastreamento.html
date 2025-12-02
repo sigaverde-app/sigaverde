@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Siga Verde – Rastrear Caminhões</title>
+
+<!-- Fonts e ícones -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+body { margin:0; font-family:'Poppins', sans-serif; background:#e6f7ed; }
+.header { background:linear-gradient(135deg,#1eae5d,#109b4e); padding:50px 20px 40px; text-align:center; color:#fff; border-bottom-left-radius:40px; border-bottom-right-radius:40px; box-shadow:0 10px 30px rgba(0,0,0,0.15);}
+.header h1 { font-family:'Orbitron',sans-serif; font-size:2.5rem; margin-bottom:8px; }
+.header p { opacity:0.9; font-size:1.1rem; }
+.status-bar { width:calc(100%-40px); background:#fff; margin:-20px auto 10px; padding:14px 20px; border-radius:15px; box-shadow:0 3px 15px rgba(0,0,0,0.1); display:flex; justify-content:space-between; font-size:0.95rem; font-weight:600; color:#444; }
+.floating-btn { position:fixed; top:145px; right:20px; background:#2ecc71; color:#fff; padding:14px 20px; border-radius:40px; box-shadow:0 7px 20px rgba(0,0,0,0.2); border:none; font-size:0.95rem; cursor:pointer; z-index:999; display:flex; align-items:center; gap:8px;}
+.floating-btn:hover { background:#33d67c; transform:translateY(-2px);}
+#map { width:100%; height:calc(100vh - 170px); margin-top:10px; border-radius:30px; box-shadow:0 10px 25px rgba(0,0,0,0.12);}
+.footer { display:flex; justify-content:space-around; padding:14px 0; background:#1eae5d; color:#fff; position:fixed; bottom:0; width:100%; border-top-left-radius:22px; border-top-right-radius:22px; box-shadow:0 -4px 15px rgba(0,0,0,0.15); z-index:1000; }
+.footer a { text-decoration:none; color:#fff; font-size:0.85rem; text-align:center; }
+.footer i { font-size:1.3rem; margin-bottom:4px; display:block; }
+.legend { background:#fff; padding:12px 16px; border-radius:14px; line-height:1.4; font-size:0.9rem; box-shadow:0 4px 20px rgba(0,0,0,0.15); font-weight:500;}
+</style>
+</head>
+
+<body>
+<script>
+// Redirecionar se não logado
+if(localStorage.getItem('userLogged') !== 'true'){
+    window.location.href = "cadastro.html";
+}
+</script>
+
+<header class="header">
+  <h1>Rastrear Caminhões</h1>
+  <p>Monitoramento em tempo real da frota</p>
+</header>
+
+<div class="status-bar">
+  <span><i class="fas fa-signal"></i> Sistema Online</span>
+  <span><i class="fas fa-truck"></i> 1 veículo ativo</span>
+</div>
+
+<button class="floating-btn" id="updateBtn">
+  <i class="fas fa-location-crosshairs"></i> Atualizar
+</button>
+
+<div id="map"></div>
+
+<footer class="footer">
+  <a href="index.html"><i class="fas fa-home"></i>Início</a>
+  <a href="rastreamento.html" class="active"><i class="fas fa-map"></i>Rastrear</a>
+  <a href="dicas.html"><i class="fas fa-leaf"></i>Dicas</a>
+  <a href="perfil.html"><i class="fas fa-user"></i>Perfil</a>
+</footer>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+// --- Configuração do mapa para Ipu (CE) ---
+const center = [-3.686, -39.198];
+const map = L.map('map', { minZoom:12, maxZoom:18 }).setView(center,14);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{ maxZoom:19 }).addTo(map);
+
+// --- Ícone do caminhão ---
+const truckIcon = L.icon({ iconUrl:"https://cdn-icons-png.flaticon.com/512/1995/1995566.png", iconSize:[50,50] });
+const truckMarker = L.marker(center, { icon: truckIcon }).addTo(map);
+
+// --- Caminho simulado em Ipu ---
+const path = [
+  [-3.686, -39.198],
+  [-3.685, -39.197],
+  [-3.684, -39.196],
+  [-3.683, -39.195],
+  [-3.682, -39.194],
+  [-3.681, -39.193],
+  [-3.680, -39.192],
+  [-3.679, -39.191],
+  [-3.678, -39.190],
+  [-3.677, -39.189]
+];
+
+// Linha azul representando estrada
+L.polyline(path, { color:'blue', weight:3, dashArray:'5,5' }).addTo(map);
+
+// --- Animação suave ---
+let step = 0;
+function animateTruck() {
+  const nextStep = (step + 1) % path.length;
+  const start = path[step];
+  const end = path[nextStep];
+  const frames = 80; // mais frames = mais suave
+  let frame = 0;
+
+  function move() {
+    const lat = start[0] + (end[0]-start[0])*(frame/frames);
+    const lng = start[1] + (end[1]-start[1])*(frame/frames);
+    truckMarker.setLatLng([lat,lng]);
+    frame++;
+    if(frame <= frames) requestAnimationFrame(move);
+    else {
+      step = nextStep;
+      animateTruck();
+    }
+  }
+  move();
+}
+animateTruck();
+
+// --- Atualizar popup manual ---
+document.getElementById('updateBtn').addEventListener('click', () => {
+  truckMarker.bindPopup("Caminhão em movimento").openPopup();
+});
+
+// --- Legenda ---
+const legend = L.control({position:'topright'});
+legend.onAdd = function(){
+  const div = L.DomUtil.create('div','legend');
+  div.innerHTML = "<b>Caminhão:</b> Animado em Ipu";
+  return div;
+};
+legend.addTo(map);
+</script>
+</body>
+</html>
+
+

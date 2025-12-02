@@ -1,0 +1,111 @@
+<script>
+// Se o usuário não estiver logado, redireciona para cadastro
+if(localStorage.getItem('userLogged') !== 'true'){
+    window.location.href = "cadastro.html";
+}
+</script>
+</script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dicas Ambientais | SIGA VERDE</title>
+
+  <meta name="description" content="Dicas práticas de sustentabilidade para reduzir resíduos, economizar energia e ajudar o meio ambiente com o SIGA VERDE.">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Scripts -->
+  <script src="js/menu.js" defer></script>
+  <script src="js/transition.js" defer></script>
+</head>
+<body>
+
+  <!-- Tela de Loading -->
+  <div id="loading">
+    <div class="loader-logo">
+      <h1 class="logo"><span>SIGA</span> VERDE</h1>
+      <p>carregando...</p>
+      <div class="leaf"></div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <h1 class="logo"><span>SIGA</span> VERDE</h1>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <nav id="menu">
+      <a href="index.html"><i class="fas fa-home"></i> Início</a>
+      <a href="rastreamento.html"><i class="fas fa-map-location-dot"></i> Rastreamento</a>
+      <a href="estatisticas.html"><i class="fas fa-chart-bar"></i> Estatísticas</a>
+      <a href="dicas.html" class="active"><i class="fas fa-lightbulb"></i> Dicas</a>
+      <a href="missoes.html"><i class="fas fa-globe-americas"></i> Missões</a>
+      <a href="cadastro.html"><i class="fas fa-user"></i> Perfil</a>
+    </nav>
+  </header>
+
+  <!-- CONTEÚDO -->
+  <main class="container">
+    <section class="hero">
+      <h2>💡 Dicas Ambientais</h2>
+      <p class="subtitle">Práticas simples que fazem grande diferença no planeta 🌱</p>
+    </section>
+
+    <section class="tips-grid">
+
+      <div class="tip-card">
+        <h3><i class="fas fa-recycle"></i> Recicle corretamente</h3>
+        <p>Separe o lixo orgânico do reciclável e lave embalagens antes de descartá-las.</p>
+      </div>
+
+      <div class="tip-card">
+        <h3><i class="fas fa-hand-holding-droplet"></i> Economize água</h3>
+        <p>Banhos rápidos e reaproveitamento de água ajudam a reduzir o desperdício.</p>
+      </div>
+
+      <div class="tip-card">
+        <h3><i class="fas fa-bolt"></i> Use menos energia</h3>
+        <p>Desligue aparelhos da tomada e aproveite a luz natural sempre que possível.</p>
+      </div>
+
+      <div class="tip-card">
+        <h3><i class="fas fa-tree"></i> Plante árvores</h3>
+        <p>Uma única árvore pode absorver toneladas de CO₂ ao longo da vida.</p>
+      </div>
+
+      <div class="tip-card">
+        <h3><i class="fas fa-ban"></i> Evite plástico descartável</h3>
+        <p>Prefira garrafas, canudos e sacolas reutilizáveis.</p>
+      </div>
+
+      <div class="tip-card">
+        <h3><i class="fas fa-bicycle"></i> Transporte sustentável</h3>
+        <p>Use bicicleta ou transporte público para reduzir a emissão de carbono.</p>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>© 2025 SIGA VERDE</footer>
+
+  <!-- Loading Script -->
+  <script>
+    window.addEventListener("load", () => {
+      const loader = document.getElementById("loading");
+
+      setTimeout(() => loader.classList.add("fade-out"), 800);
+      setTimeout(() => loader.style.display = "none", 1300);
+    });
+  </script>
+
+</body>
+</html>
+

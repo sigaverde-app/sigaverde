@@ -1,0 +1,131 @@
+<script>
+// Se o usuário não estiver logado, redireciona para cadastro
+if(localStorage.getItem('userLogged') !== 'true'){
+    window.location.href = "cadastro.html";
+}
+</script>
+</script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Missões Semanais | SIGA VERDE</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="loading">
+    <div class="loader-logo">
+      <h1 class="logo"><span>SIGA</span> VERDE</h1>
+      <p>carregando...</p>
+      <div class="leaf"></div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <h1 class="logo"><span>SIGA</span> VERDE</h1>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <nav id="menu">
+      <a href="index.html"><i>🏠</i> Início</a>
+      <a href="rastreamento.html"><i>🗺️</i> Rastreamento</a>
+      <a href="estatisticas.html"><i>📊</i> Estatísticas</a>
+      <a href="dicas.html"><i>💡</i> Dicas</a>
+      <a href="missoes.html" class="active"><i>🌍</i> Missões</a>
+      <a href="cadastro.html"><i>👤</i> Perfil</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>🌍 Missões Semanais Sustentáveis</h2>
+      <p class="subtitle">Desafios ecológicos com base científica — conclua e ganhe pontos verdes!</p>
+      <p class="subtitle">Seus pontos verdes totais: <strong id="pontosVerdes">0</strong> 🌱</p>
+    </section>
+
+    <section class="cards" id="listaMissoes">
+      <!-- Missões geradas dinamicamente -->
+    </section>
+  </main>
+
+  <footer>© 2025 SIGA VERDE</footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/transition.js"></script>
+  <script>
+    const missoes = [
+      {
+        titulo: "🚿 Banho Consciente",
+        descricao: "Pesquisas do Ministério do Meio Ambiente indicam que reduzir o tempo do banho para 5 minutos economiza até 70 litros de água.",
+        pontos: 15
+      },
+      {
+        titulo: "🌡️ Desligue o Standby",
+        descricao: "A ONU alerta que aparelhos em modo standby representam até 10% do consumo elétrico residencial. Desligue-os da tomada!",
+        pontos: 20
+      },
+      {
+        titulo: "🛍️ Reutilize Sacolas",
+        descricao: "Estudos da UFRJ mostram que reutilizar uma sacola plástica 5 vezes reduz em 60% o impacto ambiental do consumo de plástico.",
+        pontos: 10
+      },
+      {
+        titulo: "🍃 Plante uma muda",
+        descricao: "Segundo a Embrapa, plantar apenas uma árvore nativa pode absorver até 150 kg de CO₂ por ano. Escolha uma espécie da sua região!",
+        pontos: 30
+      },
+      {
+        titulo: "🚲 Mobilidade Verde",
+        descricao: "De acordo com a OMS, caminhar ou pedalar até o trabalho reduz o risco de doenças cardíacas em 30% e ainda ajuda o planeta.",
+        pontos: 25
+      }
+    ];
+
+    const lista = document.getElementById("listaMissoes");
+    const pontosEl = document.getElementById("pontosVerdes");
+
+    let pontosTotais = parseInt(localStorage.getItem("pontosVerdes")) || 0;
+    pontosEl.textContent = pontosTotais;
+
+    // Carrega missões
+    missoes.forEach((missao, index) => {
+      const card = document.createElement("div");
+      card.classList.add("card");
+
+      const feito = localStorage.getItem(`missao${index}`) === "true";
+
+      card.innerHTML = `
+        <h3>${missao.titulo}</h3>
+        <p>${missao.descricao}</p>
+        <button class="btn ${feito ? 'btn-primary' : 'btn-outline'}" id="btn${index}">
+          ${feito ? '✔️ Concluída' : `+${missao.pontos} pontos`}
+        </button>
+      `;
+
+      lista.appendChild(card);
+
+      const botao = document.getElementById(`btn${index}`);
+      if (feito) botao.disabled = true;
+
+      botao.addEventListener("click", () => {
+        pontosTotais += missao.pontos;
+        localStorage.setItem("pontosVerdes", pontosTotais);
+        localStorage.setItem(`missao${index}`, "true");
+        pontosEl.textContent = pontosTotais;
+        botao.textContent = "✔️ Concluída";
+        botao.classList.remove("btn-outline");
+        botao.classList.add("btn-primary");
+        botao.disabled = true;
+        card.classList.add("ativo");
+      });
+    });
+
+    // Tela de carregamento
+    window.addEventListener("load", () => {
+      const loader = document.getElementById("loading");
+      setTimeout(() => loader.classList.add("fade-out"), 800);
+      setTimeout(() => loader.style.display = "none", 1300);
+    });
+  </script>
+</body>
+</html>
+
